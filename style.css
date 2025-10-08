@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap');
-
+/*COLORES*/
 :root {
     --clr-black: #1c1c1c;
     --clr-gray: #ececec;
@@ -29,6 +29,7 @@
     --type-fairy: #F0B6BC;
 }
 
+
 * {
     margin: 0;
     padding: 0;
@@ -47,13 +48,13 @@ button {
     border-radius: 0;
 }
 
-/* Aquí todo el CSS extra */
 
 body{
     min-height: 100vh;
     background-color: var(--clr-esp2);
 }
 
+/*LOGO Y BOTONES*/
 header{
     padding-block: 1rem;
     box-shadow: 0 0 2rem rgba(0, 0, 0, 0.5);
@@ -61,6 +62,7 @@ header{
 
 }
 
+/* Contenedor navegaciOn */
 .nav{
     display: flex;
     flex-direction: column;
@@ -72,7 +74,7 @@ header{
    
 
 }
-
+/* Lista botones*/
 .nav-list{
     display: flex;
     align-items: center;
@@ -80,6 +82,7 @@ header{
     gap: .5rem;
 }
 
+/* estilo botones*/
 .btn-header{
     background-color: var(--clr-gray);
     padding: .5rem;
@@ -97,12 +100,14 @@ header{
 
 }
 
+/*TARJETAS GENERAL*/
 main{
     padding: 2rem ;
     max-width: 1200px;
     margin: 0 auto;
 }
 
+/* Contenedor de la imagen */
 .pokemon-imagen{
     display: flex;
     justify-content: center;
@@ -114,23 +119,26 @@ main{
     max-width: 6rem;
 }
 
+/* Contenedor de todas las tarjetas*/
 .pokemon-todos{
     display: grid;
     grid-template-columns: 1fr ;
     gap: 1rem;
 }
-
+/*2 columnas*/
 @media screen and (min-width: 450px) {
     .pokemon-todos{
         grid-template-columns: 1fr 1fr;
     }
 }
+/*3 columnas*/
 @media screen and (min-width: 700px) {
     .pokemon-todos{
         grid-template-columns: 1fr 1fr 1fr;
     }
 }
 
+/*TARJETA INDIVIDUAL*/
 .pokemon{
     border-radius: 1rem;
     background-color: var(--clr-white);
@@ -142,6 +150,7 @@ main{
     overflow: hidden;
 }
 
+/*Numero grande atras*/
 .pokemon-id-back{
     position: absolute;
     top: 1rem;
@@ -153,6 +162,7 @@ main{
     color: var(--clr-gray);
 }
 
+/*Contenedor info*/
 .pokemon-info{
     display: flex;
     flex-direction: column;
@@ -162,6 +172,7 @@ main{
     text-align: center;
 }
 
+/*Contenedor nombre y numero*/
 .nombre-contenedor{
     display: flex;
     align-items: center;
@@ -182,6 +193,7 @@ main{
     font-size: 1.5rem;
 }
 
+/*Contenedor tipos*/
 .pokemon-tipo{
     display: flex;
     gap : .5rem;
@@ -195,7 +207,7 @@ main{
     padding: .25rem .50rem;
     border-radius: 100vmax;
 }
-
+/*Contenedor estadisticas*/
 .pokemon-stats{
     display: flex;
     gap: 1rem;
@@ -208,11 +220,7 @@ main{
     border-radius: 100vmax;
 }
 
-
-
-
-
-/* Aquí comienzan los colores de botones según tipo */
+/* COLORES BOTONES */
 .normal {
     background-color: var(--type-normal);
     color: var(--clr-black);

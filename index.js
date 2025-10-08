@@ -1,23 +1,49 @@
+//DOM---------------------
+// Busca en el documento HTML el elemento con el id="listaPokemon".
+// Es el contenedor donde se insertarán las tarjetas de los Pokémon.
 const listaPokemon = document.querySelector('#listaPokemon');
+
+// Busca todos los elementos con la clase .btn-header.
 const botonesHeader = document.querySelectorAll('.btn-header');
+
+// Guarda la URL base de la API pública de Pokémon.
 let URL = "https://pokeapi.co/api/v2/pokemon/";
 
+ 
+
+//----------------------------------------------------
+//oBTENER POKEMON
+// -------------------------------------------------------
 //Recorrer 151 pokemon
 for (let i = 1; i <= 151; i++) {
-    fetch(URL + i)          //La función fetch() sirve para hacer una solicitud HTTP
-        .then((response) => response.json()) //Cuando llega la respuesta, la convierte en un objeto JSON legible
+    fetch(URL + i)          //La función fetch() sirve para hacer una solicitud HTTP concatenando el numero del poke
+        .then((response) => response.json()) //Cuando llega la respuesta, la convierte en un objeto JSON 
         .then(data => mostrarPokemon(data))
 }
 
-//Mostrar Pokemon. Crea tarjetas con la información de cada pokemon
+
+// -------------------------------------------------------
+//FUNCIÓN PARA MOSTRAR CADA POKÉMON EN PANTALLA
+// -------------------------------------------------------
+
+// poke es el objeto JSON que devuelve la API.
 function mostrarPokemon(poke) {
 
-    //tipos
+    // poke.types es un array de objetos cada objeto tiene nombre dentro de type.name
+    //map() recorre el array y devuelve un <p> por cada tipo
     let tipos = poke.types.map((type) => 
         `<p class=" ${type.type.name} tipo">${type.type.name}</p>`);
-    tipos = tipos.join(' '); //Convierte el array en un string
 
+     // join(' ') une todos los <p> en un solo string separado por espacios.
+    tipos = tipos.join(' '); 
+
+// -------------------------------------------------
+// FORMATEAR EL ID DEL POKÉMON
+// ---------------------------------------------------
+
+//Convierte el número del ID a string para poder medir su longitud
     let pokeId = poke.id.toString();
+    // Agrega ceros adelante según la cantidad de dígitos
     if (pokeId.length === 1){
         pokeId = "00" + pokeId;
     } else if(pokeId.length === 2){
@@ -25,8 +51,15 @@ function mostrarPokemon(poke) {
     }
 
 
+// ---------------------------------------------------
+//CREAR Y RELLENAR LA TARJETA HTML DEL POKÉMON
+//---------------------------------------------------
+
+ // Crea un nuevo elemento <div> vacío
     const div = document.createElement("div"); //Crea un nuevo elemento HTML desde JavaScript
+    // Le agrega la clase CSS "pokemon"
     div.classList.add("pokemon");
+    // InsertO dentro del div todo el contenido HTML
     div.innerHTML = `<p class="pokemon-id-back">#${pokeId}</p> 
                     <div class="pokemon-imagen">
                         <img src="${poke.sprites.other["official-artwork"].front_default}" alt="${poke.name}">
@@ -48,20 +81,31 @@ function mostrarPokemon(poke) {
     listaPokemon.append(div); //Agregá este nuevo div dentro de #listaPokemon
 }
 
-botonesHeader.forEach(boton => boton.addEventListener('click', (e) => {
+
+// -------------------------------------------------------
+// FILTROS POR TIPO (BOTONES)
+// -------------------------------------------------------
+
+// Recorre todos los botones del encabezado
+botonesHeader.forEach(boton =>
+    // Por cada uno, agrega un (click)
+    boton.addEventListener('click', (e) => {
+    // Guarda el id del botón clickeado    
     const botonId = e.currentTarget.id; 
+    // Limpia la lista antes de mostrar
+    listaPokemon.innerHTML = ''; 
 
-    listaPokemon.innerHTML = ''; //Limpia la lista de pokemones
-
+    // Vuelve a recorrer los 151 pokemoon para filtrar
     for (let i = 1; i <= 151; i++) {
         fetch(URL + i)          //La función fetch() sirve para hacer una solicitud HTTP
             .then((response) => response.json()) //Cuando llega la respuesta, la convierte en un objeto JSON legible
             .then(data => {
-                if (botonId === 'all') {
+                if (botonId === 'ver-todos') {
                     mostrarPokemon(data);
                 }else{
-
+                // Extrae los nombres de los tipos 
                 const tipos = data.types.map(type => type.type.name);
+                // Si alguno de los tipos coincide con el id del botón
                 if (tipos.some(tipo => tipo.includes(botonId))) {
                     mostrarPokemon(data);
                 }
